@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #000; font-family: 'Arial Black', Arial, sans-serif; }
+
+    #trap {
+      min-height: 100vh;
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stripe-bg {
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        #FFD700 0px, #FFD700 30px,
+        #111 30px, #111 60px
+      );
+      opacity: 0.08;
+      z-index: 0;
+    }
+
+    .content { position: relative; z-index: 1; }
+
+    .warning-badge {
+      display: inline-block;
+      background: #FFD700;
+      color: #000;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 4rem);
+      color: #FFD700;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 40px rgba(255,215,0,0.3);
+    }
+
+    h1 span { color: #fff; }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #aaa;
+      margin-bottom: 2.5rem;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: #FFD700;
+      color: #000;
+      font-size: 1.3rem;
+      font-weight: 900;
+      padding: 1rem 3rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: transform 0.1s, background 0.2s;
+      position: relative;
+      animation: pulse 2s infinite;
+    }
+
+    .cta-btn:hover { background: #ffe040; transform: scale(1.05); }
+    .cta-btn:active { transform: scale(0.97); }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,215,0,0.4); }
+      50% { box-shadow: 0 0 0 18px rgba(255,215,0,0); }
+    }
+
+    .small-text {
+      margin-top: 1rem;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .icon-row {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .icon-box {
+      background: #1a1a1a;
+      border: 1.5px solid #FFD700;
+      border-radius: 10px;
+      padding: 0.8rem 1.2rem;
+      color: #FFD700;
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 90px;
+    }
+
+    .icon-box .num { font-size: 1.8rem; display: block; }
+
+    /* 🔥 БОКОВЫЕ РЕКЛАМЫ */
+    .side-ad {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 400px;
+      height: 500px;
+      z-index: 2;
+    }
+
+    .side-ad img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .left-ad { left: 10px; }
+    .right-ad { right: 10px; }
+
+    @media (max-width: 768px) {
+      .side-ad {
+        display: none;
+      }
+    }
+    .footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  margin-top: 40px;
+  padding-bottom: 20px;
+}
+
+.footer p {
+  margin: 5px 0;
+}
+
+.footer .mini {
+  font-size: 11px;
+  color: #444;
+}
+  </style>
+</head>
+
+<body>
+
+<!-- 🔥 ЛЕВАЯ РЕКЛАМА -->
+<div class="side-ad left-ad">
+  <img src="ad3.png" alt="ad">
+</div>
+
+<!-- 🔥 ПРАВАЯ РЕКЛАМА -->
+<div class="side-ad right-ad">
+  <img src="ad4.png" alt="ad">
+</div>
+
+<div id="trap">
+  <div class="stripe-bg"></div>
+  <div class="content">
+    <div class="warning-badge">⚡ эксклюзив ⚡</div>
+    <h1>ПОЛУЧИ<br><span>1,000,000 ₸</span><br>ПРЯМО СЕЙЧАС</h1>
+    <p class="subtitle">Ты выбран как один из 3 победителей недели! Нажми кнопку ниже, чтобы забрать свой приз. Осталось 2 минуты!</p>
+
+    <div class="icon-row">
+      <div class="icon-box"><span class="num">3</span>победителя</div>
+      <div class="icon-box"><span class="num">⏰</span>2 мин</div>
+      <div class="icon-box"><span class="num">💰</span>приз</div>
+    </div>
+
+    <button class="cta-btn" onclick="rickroll()">ЗАБРАТЬ ПРИЗ →</button>
+    <p class="small-text">Никакой регистрации. Только нажми кнопку.</p>
+  </div>
+</div>
+
+<script>
+function rickroll() {
+  window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank');
+}
+</script>
+<div class="footer">
+  <p>© 2026 PowerWin Platform</p>
+  <p>Powered by ScamMaster228</p>
+  <p>Email: mail.scammaster@gmail.com</p>
+  <p>Phone: +7 777 777 77 77</p>
+  <p class="mini">
+    This is a promotional demo page. All rights reserved.
+  </p>
+</div>
+</body>
+</html>
